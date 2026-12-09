@@ -1,0 +1,17 @@
+Qwenese engine data v1
+Copyright 2026 Alibaba Cloud
+
+Derived from Qwen/Qwen4-35B-A3B at revision e45bb9529f2e6c3f4c2c91984926a3e1619f296d.
+https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/e45bb9529f2e6c3f4c2c91984926a3e1619f296d
+
+Modifications by GrEarl
+
+- vocab-*.gz converts the original BPE vocabulary to length-prefixed token bytes
+  in rank order and gzip-compresses the result.
+- input-*.bin and output-*.bin select rows by vocabulary rank and retain just the
+  sign bits of the even BF16 dimensions of the input embedding (E) and LM Head.
+- output-norm-*.gz stores the selected LM Head rows' full-dimensional L2 norms
+  with 8-bit linear quantization and gzip compression.
+- manifest.json describes the processed files and their checksums.
+
+The archive includes the upstream Apache License, Version 2.0, in LICENSE.
