@@ -14,17 +14,17 @@ The data archive contains the Qwen vocabulary, sign bits from the input embeddin
 
 ## Install and get the data
 
-Use `npm install qwenese-engine` once the package is on npm, or `npm install /path/to/qwenese-engine` from a source checkout.
+Install with `npm install qwenese-engine`. To install from a source checkout, run `npm install /path/to/qwenese-engine`.
 
 Download `qwenese-engine-data-v1.tar.gz` and its `.sha256` file from [Release data-v1](https://github.com/GrEarl/qwenese-engine/releases/tag/data-v1). In the download directory, verify and extract the approximately 56 MiB archive:
 
 ```sh
-sha256sum -c qwenese-engine-data-v1.tar.gz.sha256
-mkdir -p data
+sha256sum -c qwenese-engine-data-v1.tar.gz.sha256 &&
+mkdir -p data &&
 tar -xzf qwenese-engine-data-v1.tar.gz -C data
 ```
 
-Verified with Node.js 26.13.1 (full ICU 78.3) and Chrome 158.0.8127.88.
+Verified with Node.js 22.24.0 and 26.13.1 (both with full ICU 78.3), and Chrome 158.0.8127.88.
 
 ## Node.js
 
@@ -46,9 +46,11 @@ console.log(editor.translate("東京の空気と今日の天気。", {strength: 
 
 ## Browser
 
-Copy `src/engine.js` as `engine.js` alongside the page and serve `data/` on HTTPS or localhost. Serve the `.gz` parts as raw files so the engine receives the compressed bytes. When data is on another origin, allow cross-origin reads with CORS.
+Copy `node_modules/qwenese-engine/src/engine.js` (or `src/engine.js` from a source checkout) as `engine.js` alongside the page and serve the page and `data/` over HTTPS or localhost. Serve the `.gz` parts as raw files so the engine receives the compressed bytes. When data is on another origin, allow cross-origin reads with CORS.
 
 ```html
+<!doctype html>
+<meta charset="utf-8">
 <script type="module">
   import {load} from "./engine.js";
 

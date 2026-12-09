@@ -14,17 +14,17 @@ flowchart LR
 
 ## インストールとデータ取得
 
-npm 公開後は `npm install qwenese-engine` でインストールできます。ソースから使う場合は `npm install /path/to/qwenese-engine` を実行します。
+`npm install qwenese-engine` でインストールできます。ソースからインストールする場合は `npm install /path/to/qwenese-engine` を実行します。
 
 [Release data-v1](https://github.com/GrEarl/qwenese-engine/releases/tag/data-v1) から `qwenese-engine-data-v1.tar.gz` と `.sha256` をダウンロードします。約 56 MiB のアーカイブを検証して展開します。
 
 ```sh
-sha256sum -c qwenese-engine-data-v1.tar.gz.sha256
-mkdir -p data
+sha256sum -c qwenese-engine-data-v1.tar.gz.sha256 &&
+mkdir -p data &&
 tar -xzf qwenese-engine-data-v1.tar.gz -C data
 ```
 
-Node.js 26.13.1（full ICU 78.3）と Chrome 158.0.8127.88 で動作を確認しました。
+Node.js 22.24.0 と 26.13.1（いずれも full ICU 78.3）、Chrome 158.0.8127.88 で動作を確認しました。
 
 ## Node.js
 
@@ -46,9 +46,11 @@ console.log(editor.translate("東京の空気と今日の天気。", {strength: 
 
 ## ブラウザ
 
-`src/engine.js` を `engine.js` としてページの隣にコピーし、HTTPS または localhost で `data/` を配信します。エンジンへ圧縮済みのバイト列を渡すため、`.gz` はそのまま配信します。別オリジンで配信する場合は CORS を設定します。
+`node_modules/qwenese-engine/src/engine.js`（ソースから使う場合は `src/engine.js`）を `engine.js` としてページと同じディレクトリにコピーし、ページと `data/` を HTTPS または localhost で配信します。エンジンへ圧縮済みのバイト列を渡すため、`.gz` はそのまま配信します。別オリジンで配信する場合は CORS を設定します。
 
 ```html
+<!doctype html>
+<meta charset="utf-8">
 <script type="module">
   import {load} from "./engine.js";
 

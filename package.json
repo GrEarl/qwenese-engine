@@ -6,7 +6,14 @@
   "exports": "./src/index.js",
   "files": ["src/index.js", "src/engine.js", "README.ja.md", "LICENSE", "NOTICE"],
   "license": "Apache-2.0",
+  "author": "GrEarl",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GrEarl/qwenese-engine.git"
+  },
+  "homepage": "https://github.com/GrEarl/qwenese-engine#readme",
+  "bugs": "https://github.com/GrEarl/qwenese-engine/issues",
+  "keywords": ["qwenese", "qwen", "text-rewriting", "language-mixing"],
   "engines": {"node": ">=22"},
-  "private": true,
   "scripts": {"test": "node --test"}
 }
